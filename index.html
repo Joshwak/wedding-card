@@ -318,7 +318,7 @@ main.reveal .couple-name,main.reveal .couple-and{animation-play-state:running}
         <div class="bg-[#f4efe6] rounded-xl py-2.5 px-1 border border-[#b5945b]/20"><div id="cdMins" class="text-lg sm:text-xl font-serif-title text-[#8c6d3b] font-semibold">00</div><div class="text-[9px] uppercase tracking-widest text-[#7a7064]">Mins</div></div>
         <div class="bg-[#f4efe6] rounded-xl py-2.5 px-1 border border-[#b5945b]/20"><div id="cdSecs" class="text-lg sm:text-xl font-serif-title text-[#8c6d3b] font-semibold">00</div><div class="text-[9px] uppercase tracking-widest text-[#7a7064]">Secs</div></div>
       </div>
-      <p id="nikahLine" class="font-serif-title italic text-xs text-[#7a7064] mt-3 leading-relaxed">Until the Nikah<br>Friday, 11 December 2026 at 2:00 PM</p>
+      <p id="nikahLine" class="font-serif-title italic text-xs text-[#7a7064] mt-3 leading-relaxed">Until the Nikah<br>Friday, 11 December 2026 at 11:00 AM</p>
     </div>
 
     <div class="w-full mt-4 mb-8">
@@ -379,7 +379,7 @@ main.reveal .couple-name,main.reveal .couple-and{animation-play-state:running}
 <script>
 /* ====== EDIT THESE ====== */
 const CITY = "Lahore";
-const COUNTDOWN_TARGET = "2026-12-11T14:00:00+05:00"; // 11 Dec 2026, 2:00 PM Pakistan time (+05:00), the same moment for guests anywhere
+const COUNTDOWN_TARGET = "2026-12-11T11:00:00+05:00"; // 11 Dec 2026, 11:00 AM Pakistan time (+05:00), the same moment for guests anywhere
 const EVENTS = [];   // event details come from your Google Sheet, only for valid links
 // maps: a Google Maps link per venue; "none" hides the map button; empty = search by venue + city.
 // Web app address from your Google Sheet. Guests' names are saved there and shown in the guest list.
@@ -688,7 +688,7 @@ function startCountdown() {
     if (d <= 0) {   // 11 Dec, 2 PM has arrived: swap the clock for a message
       clearInterval(timer);
       grid.outerHTML = '<p class="font-script text-3xl text-[#8c6d3b]">The celebration has begun!</p>';
-      const nl = $("nikahLine"); if (nl) nl.innerHTML = "The Nikah<br>Friday, 11 December 2026 at 2:00 PM";
+      const nl = $("nikahLine"); if (nl) nl.innerHTML = "The Nikah<br>Friday, 11 December 2026 at 11:00 AM";
       return;
     }
     $("cdDays").textContent = pad(Math.floor(d / 864e5));
